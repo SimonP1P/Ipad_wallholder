@@ -1,0 +1,13 @@
+# CAD-Dateien Byte für Byte speichern, keine Zeilenende-Umwandlung, kein Text-Diff
+*.SLDPRT binary
+*.sldprt binary
+*.SLDASM binary
+*.sldasm binary
+*.SLDDRW binary
+*.slddrw binary
+*.step binary
+*.STEP binary
+*.stp binary
+*.stl binary
+*.STL binary
+*.3mf binary

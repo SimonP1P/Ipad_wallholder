@@ -1,0 +1,17 @@
+# SolidWorks: Sperrdateien (entstehen, solange eine Datei offen ist) und Sicherungen
+~$*
+Backup of *
+*.bak
+
+# Apples Maßzeichnungen sind vertraulich: nur verlinken, nie ins Repo
+ipad-*.pdf
+apple/
+
+# Betriebssystem
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ESPHome: Zugangsdaten bleiben lokal
+esphome/secrets.yaml
+esphome/.esphome/

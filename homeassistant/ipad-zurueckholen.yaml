@@ -1,0 +1,24 @@
+# Holt Home Assistant nach 5 Minuten im Hintergrund wieder nach vorn (braucht iPadOS 27
+# und den Kurzbefehl "Mitteilung erhalten" mit Filter auf "ha-home").
+# Die Ereignisse noch auf das passende iPad filtern.
+alias: iPad Küche zurück zu HA
+triggers:
+  - trigger: event
+    event_type: ios.entered_background
+    id: weg
+  - trigger: event
+    event_type: ios.became_active
+    id: da
+actions:
+  - if:
+      - condition: trigger
+        id: weg
+    then:
+      - delay: "00:05:00"
+      - condition: state
+        entity_id: binary_sensor.ipad_dock_kueche_ipad_im_dock
+        state: "on"
+      - action: notify.mobile_app_ipad_kueche
+        data:
+          message: ha-home
+mode: restart

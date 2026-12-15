@@ -1,0 +1,74 @@
+# iPad-Wandhalter
+
+Ein schwebender Wandhalter fürs iPad. Er hält das iPad magnetisch, lädt es über den Smart Connector und meldet Home Assistant, ob ein iPad eingehängt ist. Hängt man das iPad ein, öffnet sich von selbst das Home-Assistant-Dashboard. Abgenommen bleibt es ein ganz normales iPad.
+
+**Stand:** Prototyp. Erstes Modell ist das iPad Pro 12,9" (5. Generation, M1).
+
+Dieses Projekt ist nicht mit Apple verbunden. „iPad“ wird nur beschreibend verwendet.
+
+## So funktioniert es
+
+1. **Einhängen:** Die iPad-eigenen Magnete ziehen vier Stahlplättchen in der Platte an. Die Pins des Lade-Pucks liegen auf dem Smart Connector, das iPad lädt.
+2. **Erkennen:** Ein Hall-Sensor hinter der Platte spürt einen iPad-Magneten. Ein ESP32-C3 meldet per ESPHome an Home Assistant: „Dock belegt“.
+3. **Öffnen:** Der iPad-Kurzbefehl „Ladegerät verbunden“ fragt Home Assistant, ob das Dock belegt ist, und öffnet dann die Home-Assistant-App.
+
+## Inhalt
+
+```
+cad/
+  Wandhalterung.SLDPRT            Platte für iPad Pro 12,9" (SolidWorks 2025)
+  third-party/esp32-c3-supermini/ 3D-Modell des ESP32-C3 SuperMini (fremdes Modell, siehe unten)
+esphome/
+  ipad-dock.yaml                  ESPHome-Grundgerüst für den Hall-Sensor
+homeassistant/
+  ipad-zurueckholen.yaml          Automation: Home Assistant wieder nach vorn holen (iPadOS 27)
+```
+
+## CAD
+
+**Koordinaten der Platte:**
+
+- Nullpunkt ist die Mitte des mittleren Smart-Connector-Pins.
+- X und Y gelten mit Blick von vorne, also vom Raum auf die Kontaktseite: X nach rechts, Y nach oben.
+- Z = 0 ist die Rückseite zur Wand mit der 8-mm-Fase, Z = 10 ist die Kontaktseite fürs iPad.
+
+**Maße aus Apples Zeichnung:** Apple veröffentlicht für jedes iPad eine Maßzeichnung mit Magnetstellen, Smart Connector und Kamera, die [Accessory Design Guidelines](https://developer.apple.com/accessories/). Diese Zeichnungen sind vertraulich und liegen deshalb nicht im Repo. Wer ein anderes iPad-Modell beitragen will, lädt sie selbst herunter.
+
+**Taschen und Aussparungen (iPad Pro 12,9", 5. Gen.):**
+
+| Feature | Lage | Tiefe |
+|---|---|---|
+| Stahltaschen BV1–BV4 für Flachstahl 20 × 1,5 mm | an den vier Magnetgruppen des iPads | von hinten, 0,8 mm Restwand vorne |
+| Hall-Sensor-Tasche, 5 × 4 mm | Mitte X −77,98, Y 11,64 | von hinten, 0,8 mm Restwand vorne |
+| Puck-Platzhalter 40 × 18 mm | Mitte (0 \| 0) | durch die ganze Platte; an den echten Puck anpassen |
+| Kamera-Aussparung | rechts oben, 1 mm Luft um den Kamerabuckel | 3 mm von vorne |
+
+## Teile pro Halter
+
+| Teil | Zweck |
+|---|---|
+| Lade-Puck für den Smart Connector (z. B. HWX 28 W oder Kuxiu M30) | lädt das iPad |
+| 4 × Flachstahl 20 × 1,5 mm | werden von den iPad-Magneten angezogen |
+| ESP32-C3 SuperMini | meldet per WLAN an Home Assistant |
+| Hall-Sensor (DRV5055 linear oder DRV5032FB omnipolar) | erkennt das iPad |
+| USB-Unterputzeinsatz mit USB-C PD (ab 30 W) und USB-A | Strom für Puck und ESP32 |
+| Elektronikdose 60 mm, tief | nimmt Netzteil und Elektronik auf |
+| Filament PETG oder ASA, kein PLA | PLA wird durch die Ladewärme weich |
+
+## Arbeiten mit dem Repo
+
+In SolidWorks direkt `cad/Wandhalterung.SLDPRT` öffnen und speichern, dann:
+
+```
+git add -A
+git commit -m "Was sich geändert hat"
+git push
+```
+
+## Offen
+
+- Puck-Maße: Der Durchbruch ist ein Platzhalter.
+- Die Tasche BV1 ist zum Puck-Durchbruch hin offen.
+- Den Sensor-Typ festlegen und `esphome/ipad-dock.yaml` darauf anpassen (linear braucht einen ADC-Pin).
+- Lizenz: Vorschlag CERN-OHL-S für die Hardware, MIT für den Code.
+- ESP32-C3-Modell in `cad/third-party/`: Quelle und Lizenz nachtragen.
