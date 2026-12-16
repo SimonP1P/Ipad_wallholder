@@ -18,12 +18,12 @@ Der Halter funktioniert nur mit iPads, deren Smart Connector auf der **Rückseit
 
 | Variante | Passende Modelle | Maßzeichnung von Apple | Stand |
 |---|---|---|---|
-| **11-2018** | iPad Pro 11" (1.–4. Generation), iPad Air 10,9" (4. und 5. Generation), iPad Air 11" (M2, M3, M4) | [iPad Air 11-inch (M4)](https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-air-11-inch-m4.pdf) (gilt laut Apple auch für M2 und M3); für das iPad Pro 11" die Zeichnung der jeweiligen Generation | offen |
+| **11-2018** | iPad Pro 11" (1.–4. Generation), iPad Air 10,9" (4. und 5. Generation), iPad Air 11" (M2, M3, M4) | [iPad Air 11-inch (M4)](https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-air-11-inch-m4.pdf) (gilt laut Apple auch für M2 und M3), [iPad Pro 11-inch (4th generation)](https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-pro-11-inch-4th-generation.pdf) | offen |
 | **12.9-2018** | iPad Pro 12,9" (3.–6. Generation), iPad Air 13" (M2, M3) | iPad Pro 12.9-inch (5th generation), [iPad Air 13-inch (M3)](https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-air-13-inch-m3.pdf) | **Prototyp** |
 | **11-2024** | iPad Pro 11" (M4, M5) | [iPad Pro 11-inch (M4)](https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-pro-11-inch-m4.pdf) | offen |
 | **13-2024** | iPad Pro 13" (M4, M5) | [iPad Pro 13-inch (M5)](https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-pro-13-inch-m5.pdf) (gilt laut Apple auch für M4) | offen |
 
-Alle Zeichnungen stehen unter [developer.apple.com/accessories](https://developer.apple.com/accessories/) bei den „Dimensional Drawings“. Sie sind vertraulich: nur verlinken, nie ins Repo legen.
+Alle Zeichnungen stehen auf [developer.apple.com/accessories/dimensional-drawings](https://developer.apple.com/accessories/dimensional-drawings/), ohne Anmeldung. Sie sind vertraulich: nur verlinken, nie ins Repo legen.
 
 **Nicht unterstützt:** das normale iPad (ohne Pro, Air oder mini) und ältere Modelle wie das iPad Pro 9,7" oder 10,5". Dort sitzt der Smart Connector an der Gehäusekante statt auf der Rückseite.
 
