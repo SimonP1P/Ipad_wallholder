@@ -1,0 +1,79 @@
+blueprint:
+  name: iPad-Dock – Home Assistant zurückholen
+  description: >
+    Ist die Home-Assistant-App eine Weile im Hintergrund und hängt das iPad im Dock,
+    schickt Home Assistant eine Mitteilung an das iPad. Der Kurzbefehl mit dem Auslöser
+    "Mitteilung erhalten" (iPadOS 27) holt die App damit wieder nach vorn.
+    Wird die App vorher wieder geöffnet, bricht der Timer ab.
+  domain: automation
+  source_url: https://github.com/SimonP1P/Ipad_wallholder/blob/main/homeassistant/blueprints/automation/ipad-zurueckholen.yaml
+  input:
+    dock_sensor:
+      name: Dock-Sensor
+      description: Binärsensor "iPad im Dock" vom ESPHome-Gerät
+      selector:
+        entity:
+          filter:
+            - domain: binary_sensor
+    notify_target:
+      name: Mitteilungsdienst des iPads
+      description: z. B. notify.mobile_app_ipad_kueche
+      selector:
+        text:
+    ipad_id:
+      name: iPad-Kennung (optional)
+      description: >
+        Wert von sourceDeviceID aus dem Ereignis ios.entered_background
+        (Entwicklerwerkzeuge → Ereignisse). Leer lassen, wenn nur dieses iPad
+        die App nutzt.
+      default: ""
+      selector:
+        text:
+    wartezeit:
+      name: Wartezeit
+      default: 5
+      selector:
+        number:
+          min: 1
+          max: 60
+          unit_of_measurement: min
+    nachricht:
+      name: Text der Mitteilung
+      description: Muss zum Filter im Kurzbefehl passen
+      default: ha-home
+      selector:
+        text:
+
+mode: restart
+
+variables:
+  ipad_id: !input ipad_id
+  notify_target: !input notify_target
+  nachricht: !input nachricht
+
+triggers:
+  - trigger: event
+    event_type: ios.entered_background
+    id: weg
+  - trigger: event
+    event_type: ios.became_active
+    id: da
+
+conditions:
+  - condition: template
+    value_template: >
+      {{ ipad_id == '' or trigger.event.data.get('sourceDeviceID', '') == ipad_id }}
+
+actions:
+  - if:
+      - condition: trigger
+        id: weg
+    then:
+      - delay:
+          minutes: !input wartezeit
+      - condition: state
+        entity_id: !input dock_sensor
+        state: "on"
+      - action: "{{ notify_target }}"
+        data:
+          message: "{{ nachricht }}"
