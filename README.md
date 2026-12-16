@@ -18,7 +18,7 @@ Der Halter funktioniert nur mit iPads, deren Smart Connector auf der **Rückseit
 
 | Variante | Passende Modelle | Maßzeichnung von Apple | Stand |
 |---|---|---|---|
-| **11-2018** | iPad Pro 11" (1.–4. Generation), iPad Air 10,9" (4. und 5. Generation), iPad Air 11" (M2, M3, M4) | [iPad Air 11-inch (M4)](https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-air-11-inch-m4.pdf) (gilt laut Apple auch für M2 und M3); für das iPad Pro 11" die Zeichnung der jeweiligen Generation | **Entwurf**, gebaut nach dem iPad Pro 11" (4. Gen.), noch nicht gedruckt |
+| **11-2018** | iPad Pro 11" (1.–4. Generation), iPad Air 10,9" (4. und 5. Generation), iPad Air 11" (M2, M3, M4) | [iPad Air 11-inch (M4)](https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-air-11-inch-m4.pdf) (gilt laut Apple auch für M2 und M3), [iPad Pro 11-inch (4th generation)](https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-pro-11-inch-4th-generation.pdf) | **Entwurf**, gebaut nach dem iPad Pro 11" (4. Gen.), noch nicht gedruckt |
 | **12.9-2018** | iPad Pro 12,9" (3.–6. Generation), iPad Air 13" (M2, M3) | iPad Pro 12.9-inch (5th generation), [iPad Air 13-inch (M3)](https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-air-13-inch-m3.pdf) | **Prototyp** |
 | **11-2024** | iPad Pro 11" (M4, M5) | [iPad Pro 11-inch (M4)](https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-pro-11-inch-m4.pdf) | offen |
 | **13-2024** | iPad Pro 13" (M4, M5) | [iPad Pro 13-inch (M5)](https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-pro-13-inch-m5.pdf) (gilt laut Apple auch für M4) | offen |
@@ -80,17 +80,36 @@ homeassistant/
 | Kamera-Aussparung ab | X 72,19, Y 233,35 | X 53,94, Y 202,27 |
 | Dosenmitte | Y 128,33 | Y 113,78 |
 
-## Teile pro Halter
+## Teile
 
-| Teil | Zweck |
+### Gekauft für den Prototyp 12.9-2018
+
+Bestellt im Dezember 2026 bei AliExpress. Angebote verschwinden dort oft, deshalb stehen Titel, Variante und Shop dabei. Damit findet man notfalls ein gleichwertiges Teil.
+
+| Teil | Wofür | Shop | Preis | Link |
+|---|---|---|---|---|
+| Lade-Puck „18W Fast Charging Smart Connector Charger Aluminum Alloy Magnetic Wireless Charger Module With Protect Case“, Variante **12.9 inch Module** | lädt das iPad über den Smart Connector (max. 18 W); Maße 71 × 38,3 × 9 mm | TEC Electronic Store | 19,36 $ | [AliExpress](https://de.aliexpress.com/item/1005010339093779.html) |
+| ESP32-C3 SuperMini, Variante „ESP32 C3 Supermini“ | meldet per WLAN an Home Assistant | HZWDONE Store | 3,01 $ | [AliExpress](https://de.aliexpress.com/item/1005007479144456.html) |
+| USB-C-Wandnetzteil für die Unterputzdose „AC-zu-USBC-Adapter, bündiges Wandnetzteil für USB-C-Tablets“ (Modell ZQ-P3020C, USB-C PD 5–20 V, max. 30 W), Variante **EU Type** | Strom für den Lade-Puck | zhangqing Official Store | 19,19 $ | [AliExpress](https://de.aliexpress.com/item/1005006781123774.html) |
+| Hall-Sensor SS49E / 49E, linear, TO-92, 10 Stück | erkennt das iPad an dessen Magneten | Global IC Distributor Store | 1,93 $ | [AliExpress](https://de.aliexpress.com/item/1005006061649001.html) |
+| AC-DC-Netzteilmodul 230 V auf 3,3 V, Variante **3.3V** | Strom für den ESP32-C3 | SeeSensor Store | 2,32 $ | [AliExpress](https://de.aliexpress.com/item/1005006641268978.html) |
+
+### Außerdem pro Halter
+
+| Teil | Wofür |
 |---|---|
-| Lade-Puck für den Smart Connector (z. B. HWX 28 W oder Kuxiu M30) | lädt das iPad |
-| 4 × Flachstahl 20 × 1,5 mm | werden von den iPad-Magneten angezogen |
-| ESP32-C3 SuperMini | meldet per WLAN an Home Assistant |
-| Hall-Sensor (DRV5055 linear oder DRV5032FB omnipolar) | erkennt das iPad |
-| USB-Unterputzeinsatz mit USB-C PD (ab 30 W) und USB-A | Strom für Puck und ESP32 |
-| Elektronikdose 60 mm, tief | nimmt Netzteil und Elektronik auf |
+| 4 × Flachstahl 20 × 1,5 mm, kein Edelstahl | werden von den iPad-Magneten angezogen |
+| 3 Dupont-Kabel Buchse/Buchse | Hall-Sensor an den ESP32 stecken |
+| Tiefe Elektronikdose 60 mm | nimmt beide Netzteile auf |
 | Filament PETG oder ASA, kein PLA | PLA wird durch die Ladewärme weich |
+| 4 Dübel und Schrauben | Halter an der Wand |
+
+### Verkabelung
+
+- **Hall-Sensor:** Pin 1 an 3V3, Pin 2 an GND, Pin 3 an GPIO4. Die Pins zählen von links, mit Blick auf die beschriftete Seite. Die beschriftete Seite zeigt zum iPad.
+- **ESP32-C3:** 3,3-V-Ausgang des AC-DC-Moduls an 3V3, Minus an GND. Zum Aufspielen per USB das Modul vorher abklemmen.
+- **Lade-Puck:** USB-C-Kabel des Wandnetzteils direkt an den Puck.
+- **230 V:** Beide Netzteile sitzen in der Unterputzdose, nicht in der Platte. Den Netzanschluss macht eine Elektrofachkraft.
 
 ## Arbeiten mit dem Repo
 
@@ -104,11 +123,11 @@ git push
 
 ## Offen
 
-- Puck-Maße: Der Durchbruch ist ein Platzhalter.
+- Puck: Maße stehen fest (71 × 38,3 × 9 mm), die Lage der Pins im Puck fehlt noch. Der Durchbruch ist bis dahin ein Platzhalter.
 - 11-2018:
   - Puck-Platzhalter und Laschenbreite sind vom 12,9" übernommen und müssen an den 11"-Puck angepasst werden.
   - BV2 deckt die drei Magnete A1–A3 (X 70,5 … 78,9) nicht ab.
   - Die Unterkante von BV2 sitzt wegen der Fase bei Y 4 und nicht mittig auf den Magneten.
-- Den Sensor-Typ festlegen und `esphome/ipad-dock.yaml` darauf anpassen (linear braucht einen ADC-Pin).
+- Sensor ist der SS49E (linear): `esphome/ipad-dock.yaml` auf den ADC an GPIO4 umstellen.
 - Lizenz: Vorschlag CERN-OHL-S für die Hardware, MIT für den Code.
 - ESP32-C3-Modell in `cad/third-party/`: Quelle und Lizenz nachtragen.
