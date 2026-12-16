@@ -16,7 +16,8 @@ Dieses Projekt ist nicht mit Apple verbunden. „iPad“ wird nur beschreibend v
 
 ```
 cad/
-  Wandhalterung.SLDPRT            Platte für iPad Pro 12,9" (SolidWorks 2025)
+  wandhalter-12.9-2018.SLDPRT     Platte für iPad Pro 12,9" (SolidWorks 2025)
+  wandhalter-12.9-2018.STL        dieselbe Platte für den 3D-Druck
   third-party/esp32-c3-supermini/ 3D-Modell des ESP32-C3 SuperMini (fremdes Modell, siehe unten)
 esphome/
   ipad-dock.yaml                  ESPHome-Grundgerüst für den Hall-Sensor
@@ -57,7 +58,7 @@ homeassistant/
 
 ## Arbeiten mit dem Repo
 
-In SolidWorks direkt `cad/Wandhalterung.SLDPRT` öffnen und speichern, dann:
+Jedes iPad-Modell bekommt eine eigene Datei nach dem Muster `wandhalter-<Zoll>-<Jahr>`, z. B. `wandhalter-12.9-2018.SLDPRT`. In SolidWorks die Datei in `cad/` direkt öffnen und speichern, dann:
 
 ```
 git add -A
