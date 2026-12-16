@@ -18,7 +18,7 @@ Der Halter funktioniert nur mit iPads, deren Smart Connector auf der **Rückseit
 
 | Variante | Passende Modelle | Maßzeichnung von Apple | Stand |
 |---|---|---|---|
-| **11-2018** | iPad Pro 11" (1.–4. Generation), iPad Air 10,9" (4. und 5. Generation), iPad Air 11" (M2, M3, M4) | [iPad Air 11-inch (M4)](https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-air-11-inch-m4.pdf) (gilt laut Apple auch für M2 und M3); für das iPad Pro 11" die Zeichnung der jeweiligen Generation | offen |
+| **11-2018** | iPad Pro 11" (1.–4. Generation), iPad Air 10,9" (4. und 5. Generation), iPad Air 11" (M2, M3, M4) | [iPad Air 11-inch (M4)](https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-air-11-inch-m4.pdf) (gilt laut Apple auch für M2 und M3); für das iPad Pro 11" die Zeichnung der jeweiligen Generation | **Entwurf**, gebaut nach dem iPad Pro 11" (4. Gen.), noch nicht gedruckt |
 | **12.9-2018** | iPad Pro 12,9" (3.–6. Generation), iPad Air 13" (M2, M3) | iPad Pro 12.9-inch (5th generation), [iPad Air 13-inch (M3)](https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-air-13-inch-m3.pdf) | **Prototyp** |
 | **11-2024** | iPad Pro 11" (M4, M5) | [iPad Pro 11-inch (M4)](https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-pro-11-inch-m4.pdf) | offen |
 | **13-2024** | iPad Pro 13" (M4, M5) | [iPad Pro 13-inch (M5)](https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-pro-13-inch-m5.pdf) (gilt laut Apple auch für M4) | offen |
@@ -37,6 +37,8 @@ Alle Zeichnungen stehen unter [developer.apple.com/accessories](https://develope
 cad/
   wandhalter-12.9-2018.SLDPRT     Platte für iPad Pro 12,9" (SolidWorks 2025)
   wandhalter-12.9-2018.STL        dieselbe Platte für den 3D-Druck
+  wandhalter-11-2018.SLDPRT       Platte für iPad Pro 11" / iPad Air 11" (Entwurf)
+  wandhalter-11-2018.STL          dieselbe Platte für den 3D-Druck
   third-party/esp32-c3-supermini/ 3D-Modell des ESP32-C3 SuperMini (fremdes Modell, siehe unten)
 esphome/
   ipad-dock.yaml                  ESPHome-Grundgerüst für den Hall-Sensor
@@ -54,14 +56,29 @@ homeassistant/
 
 **Maße aus Apples Zeichnung:** Apple veröffentlicht für jedes iPad eine Maßzeichnung mit Magnetstellen, Smart Connector und Kamera, die [Accessory Design Guidelines](https://developer.apple.com/accessories/). Diese Zeichnungen sind vertraulich und liegen deshalb nicht im Repo. Wer ein anderes iPad-Modell beitragen will, lädt sie selbst herunter.
 
-**Taschen und Aussparungen (iPad Pro 12,9", 5. Gen.):**
+**So entstehen die Maße einer Variante** (aus Apples „Magnet Detail“, Koordinaten wie oben):
 
-| Feature | Lage | Tiefe |
+- **Grundplatte:** Gehäuseumriss minus 5 mm rundum, unten eine Lasche bis zur Gehäusekante.
+- **Stahltaschen BV1–BV4** für Flachstahl 20 × 1,5 mm:
+  - Jede Tasche ist auf die Magnetmitten ihrer Gruppe zentriert.
+  - Quer ist sie 20,5 mm breit, längs reicht sie 2,75 mm über die äußeren Magnetmitten hinaus.
+  - Tiefe: 9,5 mm von hinten, 0,5 mm Restwand.
+  - Wo die Fase oder die Kamera-Aussparung im Weg ist, wird die Tasche gekürzt oder verschoben.
+  - BV1 liegt im Puck-Ausschnitt und ist nur als Hilfsgeometrie gezeichnet.
+- **Hall-Sensor-Tasche:** 5 × 4 mm, mittig zwischen den Einzelmagneten BV1-11 und BV1-12. Tiefe 9,2 mm von hinten, 0,8 mm Restwand.
+- **Kamera-Aussparung:** Kamerabuckel (3,95 bis 34,31 mm von Seiten- und Oberkante) plus 1 mm Luft. 3 mm tief von vorne, zur Ecke offen.
+- **Dosenöffnung, ESP-Tasche, Schlitze:** hängen an der Plattenmitte und wandern mit.
+
+| Maß (mm) | 12.9-2018 | 11-2018 |
 |---|---|---|
-| Stahltaschen BV1–BV4 für Flachstahl 20 × 1,5 mm | an den vier Magnetgruppen des iPads | von hinten, 0,8 mm Restwand vorne |
-| Hall-Sensor-Tasche, 5 × 4 mm | Mitte X −77,98, Y 11,64 | von hinten, 0,8 mm Restwand vorne |
-| Puck-Platzhalter 40 × 18 mm | Mitte (0 \| 0) | durch die ganze Platte; an den echten Puck anpassen |
-| Kamera-Aussparung | rechts oben, 1 mm Luft um den Kamerabuckel | 3 mm von vorne |
+| Gehäuse B × H | 214,9 × 280,66 | 178,5 × 247,6 |
+| Pin-Mitte über Gehäuseunterkante | 12 | 10,02 |
+| BV2 | X 38 … 91, Y 3,4 … 23,9 | X 38 … 64,77, Y 4 … 24,5 |
+| BV3 | X 25,25 … 70,75, Y 234 … 254,5 | X 25,17 … 52,5, Y 203,24 … 223,74 |
+| BV4 | X −33,8 … −14,6, Y 232,6 … 253,1 | X −32,88 … −13,53, Y 202,61 … 223,11 |
+| Hall-Sensor (Mitte) | X −77,98, Y 11,64 | X −61,48, Y 11,18 |
+| Kamera-Aussparung ab | X 72,19, Y 233,35 | X 53,94, Y 202,27 |
+| Dosenmitte | Y 128,33 | Y 113,78 |
 
 ## Teile pro Halter
 
@@ -88,7 +105,10 @@ git push
 ## Offen
 
 - Puck-Maße: Der Durchbruch ist ein Platzhalter.
-- Die Tasche BV1 ist zum Puck-Durchbruch hin offen.
+- 11-2018:
+  - Puck-Platzhalter und Laschenbreite sind vom 12,9" übernommen und müssen an den 11"-Puck angepasst werden.
+  - BV2 deckt die drei Magnete A1–A3 (X 70,5 … 78,9) nicht ab.
+  - Die Unterkante von BV2 sitzt wegen der Fase bei Y 4 und nicht mittig auf den Magneten.
 - Den Sensor-Typ festlegen und `esphome/ipad-dock.yaml` darauf anpassen (linear braucht einen ADC-Pin).
 - Lizenz: Vorschlag CERN-OHL-S für die Hardware, MIT für den Code.
 - ESP32-C3-Modell in `cad/third-party/`: Quelle und Lizenz nachtragen.
