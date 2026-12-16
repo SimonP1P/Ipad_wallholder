@@ -12,6 +12,25 @@ Dieses Projekt ist nicht mit Apple verbunden. „iPad“ wird nur beschreibend v
 2. **Erkennen:** Ein Hall-Sensor hinter der Platte spürt einen iPad-Magneten. Ein ESP32-C3 meldet per ESPHome an Home Assistant: „Dock belegt“.
 3. **Öffnen:** Der iPad-Kurzbefehl „Ladegerät verbunden“ fragt Home Assistant, ob das Dock belegt ist, und öffnet dann die Home-Assistant-App.
 
+## Welche Variante passt zu meinem iPad?
+
+Der Halter funktioniert nur mit iPads, deren Smart Connector auf der **Rückseite** sitzt. Die gibt es in vier Bauformen. Jede Bauform braucht eine eigene Platte und einen eigenen Lade-Puck, weil Magnete und Smart Connector anders liegen. Benannt sind die Varianten nach Displaygröße und dem Jahr, in dem die Bauform erschien.
+
+| Variante | Passende Modelle | Maßzeichnung von Apple | Stand |
+|---|---|---|---|
+| **11-2018** | iPad Pro 11" (1.–4. Generation), iPad Air 10,9" (4. und 5. Generation), iPad Air 11" (M2, M3, M4) | [iPad Air 11-inch (M4)](https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-air-11-inch-m4.pdf) (gilt laut Apple auch für M2 und M3); für das iPad Pro 11" die Zeichnung der jeweiligen Generation | offen |
+| **12.9-2018** | iPad Pro 12,9" (3.–6. Generation), iPad Air 13" (M2, M3) | iPad Pro 12.9-inch (5th generation), [iPad Air 13-inch (M3)](https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-air-13-inch-m3.pdf) | **Prototyp** |
+| **11-2024** | iPad Pro 11" (M4, M5) | [iPad Pro 11-inch (M4)](https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-pro-11-inch-m4.pdf) | offen |
+| **13-2024** | iPad Pro 13" (M4, M5) | [iPad Pro 13-inch (M5)](https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-pro-13-inch-m5.pdf) (gilt laut Apple auch für M4) | offen |
+
+Alle Zeichnungen stehen unter [developer.apple.com/accessories](https://developer.apple.com/accessories/) bei den „Dimensional Drawings“. Sie sind vertraulich: nur verlinken, nie ins Repo legen.
+
+**Nicht unterstützt:** das normale iPad (ohne Pro, Air oder mini) und ältere Modelle wie das iPad Pro 9,7" oder 10,5". Dort sitzt der Smart Connector an der Gehäusekante statt auf der Rückseite.
+
+**Lade-Puck kaufen:** Beim Puck immer die Variante zur Bauform wählen, zum Beispiel „iPad Pro 12.9 (3rd–6th Gen) & iPad Air 13 (M2/M3)“ für 12.9-2018. Angebote, die angeblich zu allen Größen passen, ohne dass man eine Variante auswählt, passen meist nicht.
+
+**Dateinamen:** Jede Variante bekommt einen eigenen Ordner und denselben Namen in den Dateien, zum Beispiel `cad/12.9-2018/wandhalter-12.9-2018.SLDPRT`, `.STEP` und `.STL`. Die jetzige `cad/Wandhalterung.SLDPRT` ist die Variante 12.9-2018.
+
 ## Inhalt
 
 ```
