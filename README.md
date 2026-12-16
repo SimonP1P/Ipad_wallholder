@@ -2,7 +2,7 @@
 
 Ein schwebender Wandhalter fürs iPad. Er hält das iPad magnetisch, lädt es über den Smart Connector und meldet Home Assistant, ob ein iPad eingehängt ist. Hängt man das iPad ein, öffnet sich von selbst das Home-Assistant-Dashboard. Abgenommen bleibt es ein ganz normales iPad.
 
-**Stand:** Prototyp. Erstes Modell ist das iPad Pro 12,9" (5. Generation, M1).
+**Stand:** Prototyp der Variante 12.9-2018, gebaut nach dem iPad Pro 12,9" (5. Generation, M1).
 
 Dieses Projekt ist nicht mit Apple verbunden. „iPad“ wird nur beschreibend verwendet.
 
@@ -29,7 +29,7 @@ Alle Zeichnungen stehen unter [developer.apple.com/accessories](https://develope
 
 **Lade-Puck kaufen:** Beim Puck immer die Variante zur Bauform wählen, zum Beispiel „iPad Pro 12.9 (3rd–6th Gen) & iPad Air 13 (M2/M3)“ für 12.9-2018. Angebote, die angeblich zu allen Größen passen, ohne dass man eine Variante auswählt, passen meist nicht.
 
-**Dateinamen:** Jede Variante bekommt einen eigenen Ordner und denselben Namen in den Dateien, zum Beispiel `cad/12.9-2018/wandhalter-12.9-2018.SLDPRT`, `.STEP` und `.STL`. Die jetzige `cad/Wandhalterung.SLDPRT` ist die Variante 12.9-2018.
+**Dateinamen:** Alle Dateien einer Variante liegen in `cad/` und tragen ihren Namen, zum Beispiel `cad/wandhalter-12.9-2018.SLDPRT`, `.STEP` und `.STL`.
 
 ## Inhalt
 
@@ -77,7 +77,7 @@ homeassistant/
 
 ## Arbeiten mit dem Repo
 
-Jedes iPad-Modell bekommt eine eigene Datei nach dem Muster `wandhalter-<Zoll>-<Jahr>`, z. B. `wandhalter-12.9-2018.SLDPRT`. In SolidWorks die Datei in `cad/` direkt öffnen und speichern, dann:
+In SolidWorks die Datei der Variante in `cad/` direkt öffnen und speichern, dann:
 
 ```
 git add -A
